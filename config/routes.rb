@@ -20,5 +20,14 @@ Rails.application.routes.draw do
         patch "change_password", to: "profiles#change_password"
       end
     end
+
+    resources :activities, only: [:index, :show, :create, :update, :destroy] do
+      collection do
+        post "add_instructors", to: "activities#add_instructors"
+        delete "remove_instructors", to: "activities#remove_instructors"
+        post "create_activity_availability", to: "activities#create_activity_availability"
+        patch "update_activity_availability", to: "activities#update_activity_availability"
+      end
+    end
   end
 end

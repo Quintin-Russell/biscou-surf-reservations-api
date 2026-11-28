@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_16_095750) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_27_183300) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -36,12 +36,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_16_095750) do
   end
 
   create_table "activities", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.date "availability_end"
-    t.date "avalability_start"
+    t.decimal "base_cost", precision: 8, scale: 2, null: false
     t.datetime "created_at", null: false
     t.string "description"
+    t.decimal "duration", precision: 5, scale: 2, null: false
     t.string "name"
     t.datetime "updated_at", null: false
+  end
+
+  create_table "activity_availabilities", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "activity_id", null: false
+    t.decimal "cost", precision: 8, scale: 2, null: false
+    t.datetime "created_at", null: false
+    t.date "end_date", null: false
+    t.date "start_date", null: false
+    t.datetime "updated_at", null: false
+    t.index ["activity_id"], name: "index_activity_availabilities_on_activity_id"
+  end
+
+  create_table "activity_instructors", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "activity_availability_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "user_id", null: false
+    t.index ["activity_availability_id", "user_id"], name: "index_activity_instructors_on_availability_and_user", unique: true
+    t.index ["activity_availability_id"], name: "index_activity_instructors_on_activity_availability_id"
+    t.index ["user_id"], name: "index_activity_instructors_on_user_id"
   end
 
   create_table "events", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -82,5 +102,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_16_095750) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "activity_availabilities", "activities"
+  add_foreign_key "activity_instructors", "activity_availabilities"
+  add_foreign_key "activity_instructors", "users"
   add_foreign_key "sessions", "users", on_delete: :cascade
 end
