@@ -104,7 +104,6 @@ RSpec.describe 'Users', type: :request do
 
     context 'not implemented yet (todo #16/#17)' do
       it 'normalizes email to lowercase' do
-        pending 'add `normalizes :email` to User'
         signup(valid_attributes.merge(email: 'JohnDoe@SurfRetreat.COM'))
 
         expect(User.last.email).to eq('johndoe@surfretreat.com')

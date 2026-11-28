@@ -1,0 +1,1 @@
+@activity_instructors.map { |i| ActivityInstructorSerializer.new(i).safe_json }

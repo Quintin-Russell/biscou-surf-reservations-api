@@ -1,0 +1,1 @@
+@activities.map { |a| ActivitySerializer.new(a).safe_json }

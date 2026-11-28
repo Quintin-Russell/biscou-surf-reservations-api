@@ -1,0 +1,1 @@
+ActivityAvailabilitySerializer.new(@activity_availability).safe_json
